@@ -1,0 +1,284 @@
+/* PriceRangeSlider.css - Styling cho component price range slider */
+
+.price-range-slider {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+  min-width: 280px;
+}
+
+.price-range-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.price-range-label {
+  font-weight: 600;
+  color: #495057;
+  font-size: 14px;
+}
+
+.price-range-values {
+  font-weight: 500;
+  color: #007bff;
+  font-size: 14px;
+  font-family: monospace;
+}
+
+.price-range-inputs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.price-input {
+  width: 80px;
+  padding: 6px 8px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 13px;
+  text-align: center;
+  background: white;
+  transition: border-color 0.2s;
+}
+
+.price-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.input-separator {
+  color: #6c757d;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.slider-container {
+  position: relative;
+  height: 40px;
+  margin: 8px 0;
+}
+
+.slider-track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: #dee2e6;
+  border-radius: 2px;
+  transform: translateY(-50%);
+}
+
+.slider-range {
+  position: absolute;
+  height: 100%;
+  background: linear-gradient(90deg, #007bff, #0056b3);
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+
+.slider-input {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: transparent;
+  border: none;
+  outline: none;
+  transform: translateY(-50%);
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.slider-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: #007bff;
+  border: 2px solid white;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+}
+
+.slider-input::-webkit-slider-thumb:hover {
+  background: #0056b3;
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.slider-input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: #007bff;
+  border: 2px solid white;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+}
+
+.slider-input::-moz-range-thumb:hover {
+  background: #0056b3;
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.slider-input.slider-max {
+  pointer-events: none;
+}
+
+.slider-input.slider-max::-webkit-slider-thumb {
+  pointer-events: all;
+}
+
+.slider-input.slider-max::-moz-range-thumb {
+  pointer-events: all;
+}
+
+.slider-thumb {
+  position: absolute;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  background: #007bff;
+  border: 2px solid white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 2;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+}
+
+.slider-thumb.dragging {
+  transform: translate(-50%, -50%) scale(1.2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.slider-tooltip {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #343a40;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  white-space: nowrap;
+  margin-bottom: 8px;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.slider-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 4px solid transparent;
+  border-top-color: #343a40;
+}
+
+.slider-thumb:hover .slider-tooltip,
+.slider-thumb.dragging .slider-tooltip {
+  opacity: 1;
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #6c757d;
+  margin-top: 4px;
+}
+
+.slider-label-min,
+.slider-label-max {
+  font-family: monospace;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .price-range-slider {
+    min-width: 240px;
+    padding: 12px;
+  }
+  
+  .price-range-inputs {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .price-input {
+    width: 100px;
+  }
+  
+  .input-separator {
+    transform: rotate(90deg);
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .slider-range {
+    background: #000;
+  }
+  
+  .slider-input::-webkit-slider-thumb {
+    background: #000;
+    border: 3px solid #fff;
+  }
+  
+  .slider-input::-moz-range-thumb {
+    background: #000;
+    border: 3px solid #fff;
+  }
+}
+
+/* Dark theme support */
+@media (prefers-color-scheme: dark) {
+  .price-range-slider {
+    background: #2d3748;
+    border-color: #4a5568;
+  }
+  
+  .price-range-label {
+    color: #e2e8f0;
+  }
+  
+  .price-range-values {
+    color: #63b3ed;
+  }
+  
+  .price-input {
+    background: #4a5568;
+    border-color: #718096;
+    color: #e2e8f0;
+  }
+  
+  .slider-track {
+    background-color: #718096;
+  }
+  
+  .slider-labels {
+    color: #a0aec0;
+  }
+}
